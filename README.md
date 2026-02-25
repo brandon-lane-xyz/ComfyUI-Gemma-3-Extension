@@ -18,7 +18,7 @@ An advanced suite of nodes for ComfyUI that integrates Google's **Gemma 3** mode
 1. Navigate to your ComfyUI `custom_nodes` folder:
    ```bash
    cd custom_nodes
-   git clone https://github.com/[YOUR-USERNAME]/ComfyUI-Gemma3-Extension
+   git clone https://github.com/brandon-lane-xyz/ComfyUI-Gemma3-Extension
    cd ComfyUI-Gemma3-Extension
    ```
 2. Install dependencies:
@@ -44,3 +44,4 @@ Chaining nodes like `NeuralVision` -> `NeuralControlHub` -> `NeuralMathArtist` a
 
 ---
 *Created for the visionary artist and the logical scientist. 🌌🔗⚛️*
+
