@@ -1,0 +1,68 @@
+{
+    "last_node_id": 12,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "name": "Optimist Agent",
+            "widgets_values": [
+                "A beautiful future.",
+                "Create a positive and bright vision.",
+                "gemma-3-27b-it",
+                0.8,
+                512
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                10,
+                250
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "name": "Cynic Agent",
+            "widgets_values": [
+                "A dystopian future.",
+                "Create a dark and raw vision.",
+                "gemma-3-27b-it",
+                0.8,
+                512
+            ]
+        },
+        {
+            "id": 3,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                130
+            ],
+            "size": [
+                400,
+                250
+            ],
+            "name": "Synthesizer Agent",
+            "widgets_values": [
+                "Compare these two visions and create a balanced prompt.",
+                "You are a mediator bringing together contrasts.",
+                "gemma-3-27b-it",
+                0.6,
+                1024
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Advanced Agent: Multi-Model Debate & Synthesis"
+    }
+}

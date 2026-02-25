@@ -1,0 +1,39 @@
+{
+    "last_node_id": 10,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "widgets_values": [
+                "A lonely warrior in the sunset.",
+                "Translate mood into specific lighting instructions.",
+                "gemma-3-27b-it",
+                0.7,
+                512
+            ]
+        },
+        {
+            "id": 2,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                10,
+                250
+            ],
+            "size": [
+                300,
+                100
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Full Pipeline: Mood Lighting Director"
+    }
+}

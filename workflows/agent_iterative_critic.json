@@ -1,0 +1,60 @@
+{
+    "last_node_id": 10,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralVision",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "name": "Vision Critic",
+            "widgets_values": [
+                null,
+                "Analyze this image. Is the anatomy correct? Is the lighting dramatic? Provide feedback.",
+                "gemma-3-27b-it",
+                1024
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                400,
+                250
+            ],
+            "name": "Refiner Agent",
+            "widgets_values": [
+                "Update the original prompt based on the criticism.",
+                "You optimize image prompts for photorealism.",
+                "gemma-3-27b-it",
+                0.5,
+                1024
+            ]
+        },
+        {
+            "id": 3,
+            "type": "NeuralCache",
+            "pos": [
+                10,
+                350
+            ],
+            "size": [
+                300,
+                150
+            ],
+            "name": "Critic History"
+        }
+    ],
+    "extra": {
+        "description": "Advanced Agent: The Iterative Critic Loop"
+    }
+}

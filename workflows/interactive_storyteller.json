@@ -1,0 +1,51 @@
+{
+    "last_node_id": 15,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralCache",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                300,
+                150
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                350,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                "A new challenge awaits...",
+                "Tell a continuous story.",
+                "gemma-3-27b-it",
+                0.9,
+                1024
+            ]
+        },
+        {
+            "id": 3,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                10,
+                350
+            ],
+            "size": [
+                300,
+                100
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Full Pipeline: Interactive Storyteller"
+    }
+}

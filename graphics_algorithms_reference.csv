@@ -1,0 +1,151 @@
+ID,Algorithm,Category,Description,Core_Logic
+1,Bresenham's Line Algorithm,Line Drawing,Renders straight lines using integer arithmetic.,"err = dx + dy; while True: plot(x, y); e2 = 2*err; if e2 >= dy: err += dy; x += sx; if e2 <= dx: err += dx; y += sy"
+2,Xiaolin Wu's Line Algorithm,Line Drawing,Draws anti-aliased lines.,"plot(x, y, 1-fpart); plot(x, y+1, fpart); where fpart is fractional coordinate."
+3,DDA (Digital Differential Analyzer),Line Drawing,Interpolates variables over an interval.,"dx = x1-x0; dy = y1-y0; steps = max(abs(dx), abs(dy)); x += dx/steps; y += dy/steps"
+4,Midpoint Circle Algorithm,Circle Drawing,Optimized method for drawing circle pixels.,"d = 5/4 - r; if d < 0: d += 2*x + 3; else: d += 2*(x - y) + 5; y -= 1"
+5,Midpoint Ellipse Algorithm,Curve Drawing,Adaptation of the circle algorithm for ellipses.,"Decision params p1 (Region 1) and p2 (Region 2) based on b^2x^2 + a^2y^2 - a^2b^2."
+6,Horner's Method,Polynomial Evaluation,Efficient calculation of polynomials.,"res = coeffs[0]; for i in range(1, n): res = res * x + coeffs[i]"
+7,Cohen-Sutherland,Line Clipping,Clips line segments outside the screen.,"Assign 4-bit outcodes (Top, Bottom, Right, Left); clip if bitwise AND is non-zero."
+8,Liang-Barsky,Line Clipping,More efficient line clipping based on parametric equations.,"P(t) = P1 + t(P2 - P1); test inequalities p_k * t <= q_k; u1 = max(t_entry); u2 = min(t_exit)."
+9,Cyrus-Beck,Line Clipping,Clips lines against arbitrary convex polygons.,"t = (N . (P - L0)) / (N . D); calculate dot products with edge normals."
+10,Nicholl-Lee-Nicholl,Line Clipping,Fast 2D clipping.,Divides region around clip window into areas; tests intersections based on area index.
+11,Sutherland-Hodgman,Polygon Clipping,Clips polygons against convex window edges.,Sequential clipping of polygon edges against each clip boundary.
+12,Weiler-Atherton,Polygon Clipping,Handles clipping of self-intersecting polygons.,Uses vertex traversal (clockwise/counter-clockwise) to find entering/exiting regions.
+13,Vatti clipping,Polygon Clipping,Clips complex polygons (including holes).,Uses scan-beam segments to process edge intersections in a sweep-line fashion.
+14,Scanline fill,Rasterization,Fills polygons by iterating through rows.,Maintains Active Edge Table (AET) sorted by X; fills between pairs of intersections.
+15,Flood fill,Rasterization,Fills a connected area.,Recursive or queue-based traversal: if color == target_color, change to new_color and spread.
+16,Boundary fill,Rasterization,Fills an area until a specific edge color.,Same as flood fill but stops when color == boundary_color.
+17,Odd-even rule,Point-in-Polygon,Determines if a point is inside.,Count intersections of a ray from point to infinity; odd = inside.
+18,Non-zero winding rule,Point-in-Polygon,Used for complex polygon interiors.,Calculate sum of signed rotation angles; non-zero = inside.
+19,Delaunay Triangulation,Geometry,Creates a mesh of triangles.,Circumcircle condition: no point lies inside the circumcircle of any triangle.
+20,Voronoi Diagram,Geometry/Generative,Divides surface based on proximity to points.,Dual of Delaunay; regions consist of points closer to a seed than any other seed.
+21,Lerp (Linear Interpolation),Interpolation,Find a value along a straight line.,v = v0 + t * (v1 - v0) or v = (1-t)*v0 + t*v1.
+22,De Casteljau's Algorithm,Curves,Recursive method to evaluate Bézier curves.,Repeated linear interpolation between adjacent control points until one point remains.
+23,Bézier Curves,Curves,Creates smooth curves based on control points.,"Sum(B_i,n(t) * P_i) where B is Bernstein polynomial."
+24,B-splines,Curves,Polynomial segments.,"P(t) = Sum(N_i,p(t) * P_i) where N are basis functions defined by a knot vector."
+25,NURBS,Surfaces & Curves,Non-rational B-splines.,Rational basis: P(t) = Sum(N*P*w) / Sum(N*w) identifying weights.
+26,Catmull-Rom Splines,Curves,Guaranteed to pass through control points.,"P(t) = 0.5 * ( (2*P1) + (-P0+P2)*t + (2*P0-5*P1+4*P2-P3)*t^2 + (-P0+3*P1-3*P2+P3)*t^3 )"
+27,Cubic Hermite Splines,Curves,Defined by points and tangents.,"P(t) = (2t^3-3t^2+1)P0 + (t^3-2t^2+1)m0 + (-2t^3+3t^2)P1 + (t^3-t^2)m1"
+28,Chaikin's Algorithm,Curve Smoothing,Iteratively clips corners.,"Q_i = 0.75*P_i + 0.25*P_{i+1}; R_i = 0.25*P_i + 0.75*P_{i+1}"
+29,Catmull-Clark Subdivision,3D Geometry,Creates smooth surfaces.,Face points (avg of face vertices); Edge points (avg of neighbor faces/edges); New vertices.
+30,Loop Subdivision,3D Geometry,Subdivision for triangular meshes.,Weighting vertices based on degree: (1 - n*beta)*V + beta*Sum(Neighbors).
+31,Perlin Noise,Generative Noise,Natural and organic textures.,"Interpolate dot products of distance vectors and random unit gradients: grad . (x-p)."
+32,Simplex Noise,Generative Noise,Ken Perlin's upgrade.,Uses a simplicial grid (equilateral triangles/tetrahedrons) to reduce dimensionality overhead.
+33,Value Noise,Generative Noise,Interpolation between random values.,Lattice of random values; smoothed via cubic or quintic interpolation.
+34,Worley Noise (Cellular),Generative Noise,Stones; cells; water.,F_n(x) = n-th smallest distance from point x to a set of random seeds.
+35,Diamond-Square,Landscape Generation,Heightmaps for terrain.,Iterative Diamond (center avg + noise) and Square (edge avg + noise) steps on a grid.
+36,L-system (Lindenmayer),Generative/Fractals,Grammar system for plants.,Recursive string replacement rules (e.g. F -> F[+F]F[-F]F).
+37,Mandelbrot Set,Fractals,Infinite complexity patterns.,"z_{n+1} = z_n^2 + c; |z| < 2; divergence count mapped to color."
+38,Julia Set,Fractals,Related to Mandelbrot.,"z_{n+1} = z_n^2 + c where c is constant for the whole set."
+39,Iterated Function Systems (IFS),Fractals,Repetitive affine transformations.,"P_{n+1} = f_i(P_n) where f_i is a randomly selected affine map."
+40,Fractal Brownian Motion (fBM),Generative,Multiple noise layers.,"Sum( amplitude^i * noise( frequency^i * x ) )"
+41,Marching Cubes,Voxel/Geometry,Extracts mesh from 3D scalar field.,8-bit index from cube corners > lookup table for triangle configurations.
+42,Marching Squares,Geometry,2D counterpart to Marching Cubes.,4-bit index from cell corners > lookup table for contour lines.
+43,Dual Contouring,Voxel/Geometry,Preserves sharp edges.,Generates one vertex per cell involving Hermite data (normals and intersections).
+44,Ray casting,3D to 2D,Renders 3D on 2D screen.,"Shoot rays; find intersection; d = hypot(x, y); project height = constant / d."
+45,Octree Partitioning,Data Structures,Recursive division into eight octants.,Branch if point_count > threshold; leaf nodes contain geometric primitives.
+46,Quadtree Partitioning,Data Structures,Recursive division into four quadrants.,Branch if objects > threshold; used for culling and collision detection.
+47,K-d Tree Building,Data Structures,Space partitioning.,Recursive split along axis with median value: axis = depth % dimensions.
+48,Bounding Volume Hierarchy (BVH),Optimization Geometry,Tree of bounding volumes.,Encapsulate children in AABB or Spheres; used to skip branch testing in raytracing.
+49,Graham Scan (Convex Hull),Geometry,Finds smallest convex hull.,"Sort points by polar angle; use stack to maintain points with left-turns: (p2-p1)x(p3-p2) > 0."
+50,Ear clipping,Triangulation,Dividing polygon into triangles.,Find an 'ear' (convex vertex with no other points in its triangle) and remove it.
+51,Affine Transformation Matrices,Transformation,4x4 matrices.,"Translation (I + T); Rotation (cos/sin); Scale (S); Combined by matrix multiplication."
+52,Orthographic Projection,Projection,3D to 2D without perspective.,"x' = x; y' = y; z' = constant (or scaled linearly if using depth)."
+53,Perspective Projection,Projection,Simulates depth perception.,"x' = x / (z/d); y' = y / (z/d) where d is focal length."
+54,Slerp (Spherical Linear Interpolation),Transformation/Animation,Smooth interpolation via quaternions.,"sin((1-t)theta)/sin(theta) * q1 + sin(t*theta)/sin(theta) * q2"
+55,Euler to Rotation Matrix,Transformation,Pitch; yaw; and roll to matrix.,Product of Rz(yaw) * Ry(pitch) * Rx(roll).
+56,Barycentric Coordinates,Rasterization/Geometry,Attributes inside a triangle.,"P = u*A + v*B + w*C; u+v+w = 1; weights derived from area ratios."
+57,Homogeneous Coordinates,Transformation,Rotation and translation combined.,Append 1 to vector (x, y, z, 1); enables 4x4 matrix affine math.
+58,Frustum Culling,Optimization,Ignores drawing outside field of view.,Test AABB against 6 planes of the view frustum.
+59,Back-face Culling,Optimization,Does not render back sides.,"Dot(Normal, ViewVector) > 0 skips rendering."
+60,Painter's Algorithm,Depth Sorting,Sorts by Z-depth.,Draw primitives in Order by max(Z); handles overlaps crudely.
+61,Z-buffering (Depth buffering),Depth Sorting,Stores depth per pixel.,"if current_z < buffer[x,y]: buffer[x,y] = current_z; plot(pixel)."
+62,W-buffering,Depth Sorting,Linear depth precision.,Stores 1/z or w-component to maintain depth resolution over distance.
+63,Mipmapping,Texturing,Pre-generated downscaled textures.,Store levels 0 to n (half size each); interpolate based on pixel screen-space footprint.
+64,Nearest-neighbor,Image Scaling,Simplest scaling.,"src_x = floor(dst_x * ratio); src_y = floor(dst_y * ratio)."
+65,Bilinear Interpolation,Image Scaling,Blends 4 nearest pixels.,"v = f(0,0)(1-x)(1-y) + f(1,0)x(1-y) + f(0,1)(1-x)y + f(1,1)xy"
+66,Bicubic Interpolation,Image Scaling,High-quality upscaling.,"Weighted sum of 16 pixels using cubic hermite splines (Catmull-Rom kernel)."
+67,Lanczos Filtering,Image Scaling,Mathematical function (Sinc).,"L(x) = sinc(x) * sinc(x/a) for |x| < a."
+68,Anisotropic Filtering,Texturing,Sharpness at extreme angles.,Sample texture multiple times along the axis of most rapid change (trapezoidal footprint).
+69,Bump Mapping,Surface Adjustment,Disturbing the normal vector.,"n' = n + grad(bump_map); lighting uses n' instead of n."
+70,Normal Mapping,Surface Adjustment,RGB-coded normals.,"normal = (pixel.rgb * 2) - 1; lighting calculated in tangent space."
+71,Flat Shading,Lighting,Single lighting color.,"One normal per face: Color = LightIntensity * max(0, Dot(FaceNormal, LightVec))."
+72,Gouraud Shading,Lighting,Calculates light at vertices.,"I_p = lerp(I_a, I_b, t); color is interpolated across the primitive."
+73,Phong Shading,Lighting,Interpolates normals.,"n_p = lerp(n_a, n_b, t); calculate Lighting per-pixel using n_p."
+74,Blinn-Phong,Lighting Model,Optimized highlights.,"Uses Half-Vector (Light+View) / |Light+View|; Specular = pow(Dot(Normal, Half), shininess)."
+75,Lambert's Cosine Law,Lighting Model,Diffuse reflection.,"Intensity = Dot(Normal, LightDir); brightness proportional to cosine of incident angle."
+76,Schlick Approximation,PBR Lighting,Fresnel effect.,"R(theta) = R0 + (1-R0)*(1-cos(theta))^5."
+77,Shadow Mapping,Shadows,Depth map from light source.,"if pixel_z_from_light > depth_map[u,v]: discard (pixel is in shadow)."
+78,Shadow Volumes,Shadows,Stencil-based shadows.,Extrude geometry away from light; increment/decrement stencil on z-pass.
+79,Percentage-Closer Filtering (PCF),Shadows,Anti-aliasing shadow maps.,Sample depth map in a kernel around target pixel and average the occlusion.
+80,Screen Space Ambient Occlusion (SSAO),Global Illumination,Contact shadows.,Sample depth buffer in a sphere/hemisphere around pixel; calculate occlusion ratio.
+81,Ray Tracing,Rendering,Shooting rays.,"Loop(Rays): FindIntersection(Ray); Color = Shading(Hit) + Trace(ReflectedRay)."
+82,Path Tracing,Global Illumination,Monte Carlo ray tracing.,"Radiance L = Le + Integral( L * BRDF * cos(theta) dW ); solves via random walks."
+83,Radiosity,Global Illumination,Diffuse light bounce.,Form factors F_ij = area of exchange; Solve linear system B_i = E_i + p_i * Sum(B_j * F_ij).
+84,Photon Mapping,Global Illumination,Simulates caustics.,"Stored photons in Kd-Tree; Radiance = (1/Area) * Sum( Photons_in_range * BRDF )."
+85,Bidirectional Path Tracing (BDPT),Global Illumination,Rays from both ends.,Connect Eye-path and Light-path vertices via visibility tests.
+86,Metropolis Light Transport (MLT),Global Illumination,Markov chain mutation.,Perturb existing paths to explore nearby high-energy configurations.
+87,Monte Carlo Integration,Math/Rendering,Random number integrals.,"Value = (Volume / N) * Sum( f(X_i) ) where X_i are random samples."
+88,Russian Roulette,Optimization Algorithm,Stop bouncing.,"if rand() < P: result /= P; else: terminate path."
+89,Slab Method,Raytracing Optimization,Fast AABB test.,"t_min = max(t_mins_of_axes); t_max = min(t_maxs_of_axes); hit if t_min < t_max."
+90,Möller–Trumbore,Intersection Algorithm,Ray hits triangle.,Solve system [-D, E1, E2] [t, u, v]^T = P - A using Cramer's rule.
+91,Convolution,Image Processing,Matrix filters.,"dst(x,y) = Sum_{i,j}( src(x+i, y+j) * kernel(i,j) )."
+92,Gaussian Blur,Image Filter,Normally distributed function.,"Kernel(x,y) = (1/2*pi*sigma^2) * exp(-(x^2+y^2)/2*sigma^2)."
+93,Sobel Operator,Edge Detection,Gradient calculations.,"Gx = [[-1,0,1],[-2,0,2],[-1,0,1]]; Gy = [[1,2,1],[0,0,0],[-1,-2,-1]]; EdgeValue = sqrt(Gx^2 + Gy^2)."
+94,Canny Algorithm,Edge Detection,Precise identification.,"GBlur > Gradient(Sobel) > Non-maximum suppression > Hysteresis thresholding."
+95,Median Filter,Noise Reduction,Median value neighbors.,dst(x,y) = sorted(neighbors)[len(neighbors)//2].
+96,Fast Fourier Transform (FFT) 2D,Image Processing,Frequency domain.,X[k] = Sum( x[n] * exp(-i*2*pi*k*n/N) ); separates into rows and columns.
+97,Discrete Cosine Transform (DCT),Compression,Sum of cosine functions.,"X[k] = w[k] * Sum( x[n] * cos( pi/N * (n + 1/2) * k ) ); handles 8x8 blocks."
+98,Histogram Equalization,Image Adjustment,Spread intensity.,Cumulative Distribution Foundation (CDF) used to remap pixel values.
+99,Gamma Correction,Color Management,Non-linear operation.,"V_out = V_in ^ (1/gamma); standard sRGB gamma is ~2.2."
+100,Tone Mapping (Reinhard / ACES),Color Management,HDR to SDR.,"C_out = C_in / (1 + C_in) (Reinhard) or curve-based fit for filmic look (ACES)."
+101,Floyd-Steinberg Dithering,Dithering/Color,Quantization error.,"p[x+1][y] += q*7/16; p[x-1][y+1] += q*3/16; etc."
+102,Ordered Dithering (Bayer Matrix),Dithering/Color,Grid-like pattern.,"if pixel_val > BayerMatrix[x%n, y%n]: plot(1); else: plot(0)."
+103,Error Diffusion,Dithering/Color,Propagate color errors.,Generalization of Floyd-Steinberg: pass residuals to neighbors.
+104,K-means Color Quantization,ML/Color,Clusters similar colors.,Minimize Sum(|pixel - Centroid_i|^2); update Centroids.
+105,Median Cut Algorithm,Color Quantization,Divides color space.,Find axis with largest range; split at median.
+106,SSAA (Supersampling Anti-Aliasing),Anti-Aliasing,High resolution.,Render at N*width x N*height; average N*N blocks.
+107,MSAA (Multisample Anti-Aliasing),Anti-Aliasing,Smart sub-tests.,Sample multiple locations per pixel ONLY if triangle edges intersect.
+108,FXAA (Fast Approximate Anti-Aliasing),Anti-Aliasing,Post-processing filter.,Detection of contrast gradients in Luma pass; directional blur.
+109,Sphere SDF,Signed Distance Fields,Fundamental building block for raymarching. ,d = length(p) - s
+110,Box SDF,Signed Distance Fields,Distance to an axis-aligned box.,"q = abs(p) - b; d = length(max(q, 0)) + min(max(q.x, max(q.y, q.z)), 0)"
+111,Torus SDF,Signed Distance Fields,Donut-shaped geometric object.,"q = vec2(length(p.xz) - t.x, p.y); d = length(q) - t.y"
+112,Capsule SDF,Signed Distance Fields,Efficient line-segment with thickness.,"pa = p - a; ba = b - a; h = clamp(dot(pa, ba)/dot(ba, ba), 0, 1); d = length(pa - ba*h) - r"
+113,Cylinder SDF,Signed Distance Fields,Solid cylinder distance.,"d = vec2(length(p.xz) - h.x, abs(p.y) - h.y); d = min(max(d.x, d.y), 0) + length(max(d, 0))"
+114,Displacement Mapping SDF,Signed Distance Fields,Adds surface detail via a function.,"d1 = pritivie_sdf(p); d2 = displacement(p); d = d1 + d2"
+115,Smooth Union (smin),SDF Blending,Smoothly blends two geometric objects.,"h = clamp(0.5 + 0.5*(d2-d1)/k, 0, 1); d = mix(d2, d1, h) - k*h*(1-h)"
+116,Smooth Subtraction,SDF Blending,Smoothly carves one object out of another.,"h = clamp(0.5 - 0.5*(d2+d1)/k, 0, 1); d = mix(d2, -d1, h) + k*h*(1-h)"
+117,Spherical Fold,Fractals,Basis for Mandelbox and similar 3D fractals.,"if r < 0.5: r2 = 0.25; p *= 4; elif r < 1: r2 = 1/r^2; p *= r2"
+118,Box Fold,Fractals,Fractal "folding" operation.,p = clamp(p, -1, 1) * 2 - p
+119,Mandelbox,Fractals,Highly complex 3D iterative fractal.,p = boxFold(p); p = ballFold(p); p = scale * p + offset
+120,Menger Sponge,Fractals,3D fractal that is a cube with recursive square holes.,Intersect 3 perpendicular sets of Cantor sets (infinite cross-shaped holes).
+121,Sierpinski Tetrahedron,Fractals,3D pyramid with recursive self-similarity.,Iterative scaling and folding: d = min(tri, d_scaled)
+122,Kleinian Group,Fractals,Infinite repeating patterns based on Möbius transformations.,Iterative complex inversion: z = z / (z.x^2 + z.y^2)
+123,Apollonian Gasket,Fractals/Patterns,Circle packing fractal.,Iterative inversion of circles relative to each other inside a boundary circle.
+124,Penrose Tiling (P3),Tiling/Patterns,Non-periodic tiling using rhombs.,"Substitution rules: Large Rhomb -> 2L + 1S; Small Rhomb -> 1L + 1S; with 36/72 degree angles."
+125,Wang Tiles,Tiling/Patterns,Tesselation based on matching colored edges.,Tile(x,y) edges match Neighbors; used for non-repeating procedural textures.
+126,Islamic Star Patterns (Girih),Tiling/Patterns,Complex geometric symmetry math.,Geometric construction based on 5 specific polygons (Girih tiles: decagon; hexagon; bow-tie; rhomb; pentagon).
+127,Hexagonal Tiling,Tiling/Patterns,Efficient 2D space partition.,q = (sqrt(3)/3 * x - 1/3 * y) / size; r = (2/3 * y) / size; axial coordinates.
+128,Truchet Tiling,Tiling/Patterns,Patterns of quarter-circles or diagonals.,Randomized cell rotation: quadrant selection based on hash(x, y).
+129,Reaction-Diffusion (Gray-Scott),Patterns/Simulation,Simulates chemical patterns like leopard spots.,du/dt = Da*Laplacian(u) - uv^2 + F(1-u); dv/dt = Db*Laplacian(v) + uv^2 - (F+k)v.
+130,Cellular Automata (Conway's),Patterns/Simulation,Emergent complexity from simple rules.,Alive if Neighbors == 3 or (Alive and Neighbors == 2).
+131,Langton's Ant,Patterns/Simulation,Simple rules leading to complex 'highways'.,Flip cell color; turn 90 deg; move forward.
+132,Reaction-Diffusion (Meinhardt),Patterns/Simulation,Biological morphogenesis math.,Activator vs Inhibitor concentration interaction via diffusion and decay.
+133,Hyperbolic Poincaré Disk,Geometry,Projection of hyperbolic space onto a disk.,Hyperbolic distance d(u,v) = arccosh( 1 + 2*|u-v|^2 / ( (1-|u|^2)(1-|v|^2) ) ).
+134,Mobius Transformation,Geometry,Conformal mapping in complex plane.,f(z) = (az + b) / (cz + d); preserves circles and lines.
+135,Stereographic Projection,Geometry,Maps a sphere onto a plane.,X = x / (1-z); Y = y / (1-z) mapping unit sphere to Z=0 plane.
+136,Loxodrome (Rhumb Line),Geometry,Path that crosses all meridians at same angle.,"lat = ln(tan(pi/4 + lon/2)); phi = atan(sinh(lambda))."
+137,Gyroid Surface,Mathematics,Triply periodic minimal surface.,"sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x) = 0"
+138,Schwarz P Surface,Mathematics,Saddle-shaped minimal surface.,cos(x) + cos(y) + cos(z) = 0
+139,Neovius Surface,Mathematics,More complex periodic minimal surface.,3(cos(x)+cos(y)+cos(z)) + 4cos(x)cos(y)cos(z) = 0
+140,Voronoi Relaxation (Lloyd's),Geometry/Patterns,Evens out point distribution.,Move seed to center of mass of its Voronoi region; repeat.
+141,Poisson Disk Sampling,Geometry/Patterns,Blue noise point distribution.,Points are at least R distance apart; generated via candidate rejection or Bridson algorithm.
+142,Space-Filling Curve (Hilbert),Mathematics/Patterns,Mapping 1D line to 2D space recursively.,Quadrants rotation logic: L-System-like derivation L -> +RF-LFL-FR+.
+143,Space-Filling Curve (Gosper),Mathematics/Patterns,Hexagonal space-filling curve.,Scaling and rotating a 7-segment generator recursively.
+144,Fractal Tree (Space Colonization),Generative/Nature,Growth simulation based on nutrient points.,Iteratively move branch tips toward nearest attraction points; branch when split.
+145,Erosion Simulation (Hydraulic),Generative/Nature,Realistic terrain weathering.,Calculate water flow > pick up sediment > deposit sediment > evaporate.
+146,Phyllotaxis (Golden Angle),Patterns/Nature,Spiral patterns in sunflowers.,"theta = n * 137.5; r = c * sqrt(n); polar coordinate distribution."
+147,Metaballs (2D/3D),Geometry/Simulation,Organic blobbiness.,Field(p) = Sum( R_i / dist(p, p_i)^exp ); render isosurface.
+148,Marching Tetrahedrons,Voxel/Geometry,Alternative to Marching Cubes.,Divides space into tetrahedrons to avoid ambiguous cube cases in isosurfacing.
+149,Laplacian Smoothing,Geometry/Simulation,Evens out mesh/point jitter.,P = P + weight * (Average(Neighbors) - P).
+150,Fast Wavefront RLE,Compression/Simulation,Optimizing cellular simulations.,Processes runs of identical states instead of individual cells for Speed.

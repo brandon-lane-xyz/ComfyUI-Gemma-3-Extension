@@ -1,0 +1,40 @@
+{
+    "last_node_id": 15,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                300,
+                100
+            ],
+            "widgets_values": [
+                "v1-5-pruned-emaonly.ckpt"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "NeuralRouter",
+            "pos": [
+                350,
+                10
+            ],
+            "size": [
+                300,
+                150
+            ],
+            "widgets_values": [
+                "Cyberpunk neon city",
+                "Cyberpunk",
+                false
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Full Pipeline: Smart Lora Router"
+    }
+}

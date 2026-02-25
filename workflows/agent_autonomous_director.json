@@ -1,0 +1,80 @@
+{
+    "last_node_id": 20,
+    "last_link_id": 20,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "name": "Director Agent",
+            "widgets_values": [
+                "Plan a scene with three parts: Foreground, Midground, Background.",
+                "You are a film director planning a scene composition.",
+                "gemma-3-27b-it",
+                0.6,
+                1024
+            ]
+        },
+        {
+            "id": 2,
+            "type": "NeuralCache",
+            "pos": [
+                10,
+                250
+            ],
+            "size": [
+                300,
+                150
+            ],
+            "name": "Scene Memory"
+        },
+        {
+            "id": 3,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "name": "Segment Prompter",
+            "widgets_values": [
+                "Create prompts for each part.",
+                "Create separate short tag lists.",
+                "gemma-3-27b-it",
+                0.4,
+                512
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            1,
+            1,
+            2,
+            1,
+            "CHAT_HISTORY"
+        ],
+        [
+            2,
+            2,
+            0,
+            3,
+            0,
+            "CHAT_HISTORY"
+        ]
+    ],
+    "extra": {
+        "description": "Advanced Agent: The Autonomous Director"
+    }
+}

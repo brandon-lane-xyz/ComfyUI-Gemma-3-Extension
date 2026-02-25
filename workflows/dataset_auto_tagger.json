@@ -1,0 +1,26 @@
+{
+    "last_node_id": 5,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralVision",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                null,
+                "Generate tags for this image.",
+                "gemma-3-27b-it",
+                512
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Full Pipeline: Dataset Auto Tagger"
+    }
+}

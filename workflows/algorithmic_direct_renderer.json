@@ -1,0 +1,51 @@
+{
+    "last_node_id": 10,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralAlgorithmicRenderer",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                400
+            ],
+            "widgets_values": [
+                "37, 20",
+                512,
+                512,
+                "Generate a complex Voronoi diagram where each cell contains a micro-Mandelbrot fractal with a smooth deep-sea color gradient.",
+                "gemma-3-27b-it"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "SaveImage",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                300,
+                300
+            ],
+            "widgets_values": [
+                "Neural_Algorithmic_Art"
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            0,
+            2,
+            0,
+            "IMAGE"
+        ]
+    ],
+    "extra": {
+        "description": "Experimental: Direct Neural-Procedural Pixel Rendering"
+    }
+}

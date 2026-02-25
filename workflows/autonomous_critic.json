@@ -1,0 +1,58 @@
+{
+    "last_node_id": 10,
+    "last_link_id": 10,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralVision",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                null,
+                "Analyze this image. Is the anatomy correct? Is the lighting dramatic? Provide feedback.",
+                "gemma-3-27b-it",
+                1024
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "widgets_values": [
+                "Based on the feedback, write a new prompt that fixes the issues.",
+                "You are a critical but constructive artist.",
+                "gemma-3-27b-it",
+                0.5,
+                512
+            ]
+        },
+        {
+            "id": 3,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                10,
+                350
+            ],
+            "size": [
+                300,
+                100
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Full Pipeline: Autonomous Critic"
+    }
+}

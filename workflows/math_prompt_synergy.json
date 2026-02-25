@@ -1,0 +1,72 @@
+{
+    "last_node_id": 10,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralMathArtist",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                "20, 31, 37",
+                "Synthesize a futuristic city based on Voronoi skyscrapers; Perlin atmosphere; and Mandelbrot textures.",
+                "gemma-3-27b-it"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                400,
+                400
+            ],
+            "widgets_values": [
+                "Expand the following mathematical visual prompt into a 300-word cinematic masterpiece description focusing on lighting and materials.",
+                "You are a professional prompt expander.",
+                "gemma-3-27b-it",
+                0.8,
+                2048
+            ]
+        },
+        {
+            "id": 3,
+            "type": "NeuralAlgorithmicRenderer",
+            "pos": [
+                10,
+                350
+            ],
+            "size": [
+                400,
+                400
+            ],
+            "widgets_values": [
+                "20",
+                512,
+                512,
+                "Generate the Voronoi base map for the city layout.",
+                "gemma-3-12b-it"
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            2,
+            2,
+            0,
+            "STRING"
+        ]
+    ],
+    "extra": {
+        "description": "Ultimate Synergy: Math Artist -> Gemma Link (Prompt Expansion)"
+    }
+}

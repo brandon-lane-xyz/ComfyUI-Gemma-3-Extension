@@ -1,0 +1,53 @@
+{
+    "last_node_id": 20,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralMathArtist",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                "31, 20, 37",
+                "Synthesize a landscape where Perlin noise determines elevation, Voronoi creates cellular structures, and Mandelbrot fractals add micro-detail to the rock formations.",
+                "gemma-3-27b-it"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                "Use the following visual prompt context to expand into a high-detail masterwork description.",
+                "You are a prompt engineer.",
+                "gemma-3-27b-it",
+                0.7,
+                1024
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            0,
+            2,
+            0,
+            "STRING"
+        ]
+    ],
+    "extra": {
+        "description": "Advanced: Neural Math Artist (108 Algorithms Synergy)"
+    }
+}

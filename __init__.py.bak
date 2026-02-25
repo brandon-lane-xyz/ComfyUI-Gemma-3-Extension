@@ -1,0 +1,58 @@
+from .nodes.gemma_nodes import Gemma3NeuralLink
+from .nodes.memory_nodes import NeuralCache
+from .nodes.vision_nodes import NeuralVision
+from .nodes.logic_nodes import NeuralRouter, NeuralReformatter
+from .nodes.context_nodes import (
+    NeuralTimeInfo, NeuralGeoLocation, NeuralWeatherSync, 
+    NeuralLunarPhase, NeuralHolidayLogic, NeuralInspiration,
+    NeuralNewsPulse, NeuralVisualPalette, NeuralSeasonSync, NeuralMarketMood
+)
+from .nodes.control_nodes import NeuralControlHub
+from .nodes.math_nodes import NeuralMathArtist, NeuralAlgorithmicRenderer
+from .nodes.physics_nodes import NeuralQuantumObserver
+
+NODE_CLASS_MAPPINGS = {
+    "Gemma3NeuralLink": Gemma3NeuralLink,
+    "NeuralCache": NeuralCache,
+    "NeuralVision": NeuralVision,
+    "NeuralRouter": NeuralRouter,
+    "NeuralReformatter": NeuralReformatter,
+    "NeuralTimeInfo": NeuralTimeInfo,
+    "NeuralGeoLocation": NeuralGeoLocation,
+    "NeuralWeatherSync": NeuralWeatherSync,
+    "NeuralLunarPhase": NeuralLunarPhase,
+    "NeuralHolidayLogic": NeuralHolidayLogic,
+    "NeuralInspiration": NeuralInspiration,
+    "NeuralNewsPulse": NeuralNewsPulse,
+    "NeuralVisualPalette": NeuralVisualPalette,
+    "NeuralSeasonSync": NeuralSeasonSync,
+    "NeuralMarketMood": NeuralMarketMood,
+    "NeuralControlHub": NeuralControlHub,
+    "NeuralMathArtist": NeuralMathArtist,
+    "NeuralAlgorithmicRenderer": NeuralAlgorithmicRenderer,
+    "NeuralQuantumObserver": NeuralQuantumObserver
+}
+
+NODE_DISPLAY_NAME_MAPPINGS = {
+    "Gemma3NeuralLink": "🧠 Gemma 3 Neural Link",
+    "NeuralCache": "💾 Neural Cache",
+    "NeuralVision": "👁️ Neural Vision",
+    "NeuralRouter": "⚡ Neural Router",
+    "NeuralReformatter": "🛠️ Neural Reformatter",
+    "NeuralTimeInfo": "📅 Neural Time Info",
+    "NeuralGeoLocation": "📍 Neural Geo Location",
+    "NeuralWeatherSync": "☁️ Neural Weather Sync",
+    "NeuralLunarPhase": "🌙 Neural Lunar Phase",
+    "NeuralHolidayLogic": "🎉 Neural Holiday Logic",
+    "NeuralInspiration": "✨ Neural Inspiration",
+    "NeuralNewsPulse": "🗞️ Neural News Pulse",
+    "NeuralVisualPalette": "🎨 Neural Visual Palette",
+    "NeuralSeasonSync": "🍂 Neural Season Sync",
+    "NeuralMarketMood": "📈 Neural Market Mood",
+    "NeuralControlHub": "🎛️ Neural Control Hub",
+    "NeuralMathArtist": "🧮 Neural Math Artist",
+    "NeuralAlgorithmicRenderer": "🎨 Neural Algorithmic Renderer",
+    "NeuralQuantumObserver": "⚛️ Neural Quantum Observer"
+}
+
+__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

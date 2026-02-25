@@ -1,0 +1,46 @@
+{
+    "last_node_id": 15,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralControlHub",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "widgets_values": [
+                "Optimize the denoise and CFG for a more vibrant and detailed output.",
+                "",
+                "gemma-3-27b-it"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "KSampler",
+            "pos": [
+                450,
+                10
+            ],
+            "size": [
+                300,
+                450
+            ],
+            "widgets_values": [
+                0,
+                "randomize",
+                20,
+                8,
+                "euler",
+                "normal",
+                0.7
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Advanced: Neural Autonomous Parameter Optimizer"
+    }
+}

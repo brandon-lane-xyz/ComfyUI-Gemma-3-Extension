@@ -1,0 +1,61 @@
+{
+    "last_node_id": 15,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralCache",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                300,
+                150
+            ],
+            "name": "World State"
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                350,
+                10
+            ],
+            "size": [
+                400,
+                300
+            ],
+            "name": "Dungeon Master",
+            "widgets_values": [
+                "The player moves toward the river.",
+                "You are a DM for a fantasy RPG. Keep track of the world and describe what happens.",
+                "gemma-3-27b-it",
+                0.9,
+                1024
+            ]
+        },
+        {
+            "id": 3,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                800,
+                10
+            ],
+            "size": [
+                400,
+                200
+            ],
+            "name": "Illustrator Agent",
+            "widgets_values": [
+                "Create an image prompt for the current scene.",
+                "Convert RPG descriptions into visual prompts.",
+                "gemma-3-27b-it",
+                0.5,
+                512
+            ]
+        }
+    ],
+    "extra": {
+        "description": "Advanced Agent: Autonomous Dungeon Master"
+    }
+}

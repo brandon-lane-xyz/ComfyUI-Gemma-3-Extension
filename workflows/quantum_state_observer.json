@@ -1,0 +1,61 @@
+{
+    "nodes": [
+        {
+            "id": "1",
+            "type": "NeuralQuantumObserver",
+            "pos": [
+                100,
+                100
+            ],
+            "title": "⚛️ Quantum Observer (Penrose)",
+            "properties": {
+                "quantum_phenomenon": "Einstein-Podolsky-Rosen Bridge",
+                "complexity_bias": 0.8,
+                "observer_influence": 0.3,
+                "model_id": "gemma-3-27b-it"
+            }
+        },
+        {
+            "id": "2",
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                500,
+                100
+            ],
+            "title": "🧠 Neural Link expansion",
+            "properties": {
+                "system_prompt": "You are a visual translator. Take the quantum state description and translate it into a highly detailed cinematic prompt for a cosmic event.",
+                "model_name": "gemma-3-27b-it",
+                "temperature": 0.7,
+                "max_tokens": 1024
+            }
+        },
+        {
+            "id": "3",
+            "type": "NeuralReformatter",
+            "pos": [
+                900,
+                100
+            ],
+            "title": "🛠️ Prompt Cleaner",
+            "properties": {
+                "strip_markdown": true,
+                "one_line": true
+            }
+        }
+    ],
+    "links": [
+        [
+            "1",
+            0,
+            "2",
+            0
+        ],
+        [
+            "2",
+            0,
+            "3",
+            0
+        ]
+    ]
+}

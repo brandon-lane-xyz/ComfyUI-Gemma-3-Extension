@@ -1,0 +1,115 @@
+{
+    "last_node_id": 12,
+    "last_link_id": 11,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "NeuralCache",
+            "pos": [
+                10,
+                10
+            ],
+            "size": [
+                300,
+                150
+            ],
+            "widgets_values": [
+                true,
+                false
+            ]
+        },
+        {
+            "id": 2,
+            "type": "Gemma3NeuralLink",
+            "pos": [
+                350,
+                10
+            ],
+            "size": [
+                400,
+                250
+            ],
+            "widgets_values": [
+                "Write the next chapter about the adventurer Brandon.",
+                "Continue the story logically.",
+                "gemma-3-27b-it",
+                0.8,
+                1024
+            ]
+        },
+        {
+            "id": 3,
+            "type": "NeuralReformatter",
+            "pos": [
+                800,
+                10
+            ],
+            "size": [
+                300,
+                100
+            ]
+        },
+        {
+            "id": 4,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+                10,
+                300
+            ],
+            "size": [
+                300,
+                100
+            ]
+        },
+        {
+            "id": 5,
+            "type": "KSampler",
+            "pos": [
+                1150,
+                10
+            ],
+            "size": [
+                300,
+                450
+            ],
+            "widgets_values": [
+                0,
+                "randomize",
+                20,
+                8,
+                "euler",
+                "normal",
+                1
+            ]
+        }
+    ],
+    "links": [
+        [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "CHAT_HISTORY"
+        ],
+        [
+            2,
+            2,
+            1,
+            1,
+            1,
+            "CHAT_HISTORY"
+        ],
+        [
+            3,
+            2,
+            0,
+            3,
+            0,
+            "STRING"
+        ]
+    ],
+    "extra": {
+        "description": "Full Pipeline: Character Chronicles"
+    }
+}
